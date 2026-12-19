@@ -786,6 +786,7 @@ window.AR_DATA = (() => {
     "afsana-khan": "assets/images/artists/afsana-khan.jpg",
     "agnee": "assets/images/artists/agnee.jpg",
     "aishwarya-nigam": "assets/images/artists/aishwarya-nigam.jpg",
+    "aishwarya-pandit": "assets/images/artists/aishwarya-pandit.jpg",
     "akhil": "assets/images/artists/akhil.jpg",
     "ami-mishra": "assets/images/artists/ami-mishra.jpg",
     "amit-mishra": "assets/images/artists/amit-mishra.jpg",

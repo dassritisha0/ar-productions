@@ -11,6 +11,12 @@ services:
       - path: /*
         name: X-Content-Type-Options
         value: nosniff
-      - path: /assets/*
+      - path: /assets/images/*
         name: Cache-Control
         value: public, max-age=604800
+      - path: /assets/js/*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /assets/css/*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
