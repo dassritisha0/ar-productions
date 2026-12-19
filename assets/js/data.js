@@ -813,6 +813,7 @@ window.AR_DATA = (() => {
     "bihu-folk-dance-assam": "assets/images/artists/bihu-folk-dance-assam.jpg",
     "bir-radha-sherpa": "assets/images/artists/bir-radha-sherpa.jpg",
     "bloodywood": "assets/images/artists/bloodywood.jpg",
+    "bollywood-hollow-man": "assets/images/artists/bollywood-hollow-man.jpg",
     "brazilian-samba-carnival": "assets/images/artists/brazilian-samba-carnival.jpg",
     "cheraw-bamboo-dance-mizoram": "assets/images/artists/cheraw-bamboo-dance-mizoram.jpg",
     "chhau-dance-mayurbhanj": "assets/images/artists/chhau-dance-mayurbhanj.jpg",
@@ -989,87 +990,6 @@ window.AR_DATA = (() => {
     "yo-yo-honey-singh": "assets/images/artists/yo-yo-honey-singh.jpg",
   };
 
-  const CATEGORY_FALLBACK_PHOTOS = {
-    "bollywood-singers": [
-      "assets/images/collage-mic-closeup.jpg",
-      "assets/images/cat-singers.jpg",
-      "assets/images/slide-vocal.jpg",
-      "assets/images/collage-arch-singer.jpg",
-      "assets/images/collage-stadium-back.jpg",
-    ],
-    "punjabi-artists": [
-      "assets/images/slide-punjabi.jpg",
-      "assets/images/hero-stage.jpg",
-      "assets/images/collage-stadium-back.jpg",
-      "assets/images/cat-singers.jpg",
-    ],
-    "sony-tv": [
-      "assets/images/slide-vocal.jpg",
-      "assets/images/collage-mic-closeup.jpg",
-      "assets/images/cat-singers.jpg",
-      "assets/images/collage-arch-singer.jpg",
-    ],
-    "himachali-singers": [
-      "assets/images/hero-stage.jpg",
-      "assets/images/slide-punjabi.jpg",
-      "assets/images/collage-stadium-back.jpg",
-      "assets/images/cat-folk.jpg",
-    ],
-    "rappers": [
-      "assets/images/collage-mic-closeup.jpg",
-      "assets/images/collage-stadium-back.jpg",
-      "assets/images/slide-vocal.jpg",
-      "assets/images/hero-stage.jpg",
-    ],
-    "live-bands": [
-      "assets/images/slide-band.jpg",
-      "assets/images/hero-stage.jpg",
-      "assets/images/collage-stadium-back.jpg",
-      "assets/images/cat-singers.jpg",
-    ],
-    "dj-fusion-bands": [
-      "assets/images/hero-stage.jpg",
-      "assets/images/slide-band.jpg",
-      "assets/images/collage-stadium-back.jpg",
-      "assets/images/slide-punjabi.jpg",
-    ],
-    "indian-folk-specialty": [
-      "assets/images/cat-folk.jpg",
-      "assets/images/cat-acrobats.jpg",
-      "assets/images/slide-tanura.jpg",
-      "assets/images/slide-punjabi.jpg",
-    ],
-    "international-folk": [
-      "assets/images/cat-folk.jpg",
-      "assets/images/slide-tanura.jpg",
-      "assets/images/cat-acrobats.jpg",
-      "assets/images/hero-stage.jpg",
-    ],
-    "carnival-artists": [
-      "assets/images/slide-tanura.jpg",
-      "assets/images/cat-acrobats.jpg",
-      "assets/images/cat-folk.jpg",
-      "assets/images/promo-india.jpg",
-    ],
-    "mentalists-magicians": [
-      "assets/images/collage-arch-singer.jpg",
-      "assets/images/hero-stage.jpg",
-      "assets/images/slide-tanura.jpg",
-      "assets/images/promo-india.jpg",
-    ],
-    "sufi-singers": [
-      "assets/images/collage-arch-singer.jpg",
-      "assets/images/slide-tanura.jpg",
-      "assets/images/slide-vocal.jpg",
-      "assets/images/hero-stage.jpg",
-    ],
-  };
-
-  function getFallbackPhoto(category, idx) {
-    const pool = CATEGORY_FALLBACK_PHOTOS[category] || ["assets/images/hero-stage.jpg"];
-    return pool[idx % pool.length];
-  }
-
   const ARTISTS = RAW_ARTISTS.map((row, idx) => {
     const [name, category, tags, bio, isFeatured = false] = row;
     const id = slugify(name);
@@ -1132,8 +1052,8 @@ window.AR_DATA = (() => {
       bio,
       featured: Boolean(isFeatured || pastFairEntries.length > 0),
       pastFairs: pastFairEntries,
-      photo: ARTIST_IMAGES[id] || getFallbackPhoto(category, idx),
-      image: ARTIST_IMAGES[id] || getFallbackPhoto(category, idx),
+      photo: ARTIST_IMAGES[id] || null,
+      image: ARTIST_IMAGES[id] || null,
       hasCustomPhoto: Boolean(ARTIST_IMAGES[id]),
       accent: catObj ? catObj.accent : "#ff3366",
       performanceLinks,

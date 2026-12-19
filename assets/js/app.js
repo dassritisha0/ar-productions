@@ -89,15 +89,32 @@
     "sufi-singers": ["#d97706", "#10b981", "#2e1a05"],
   };
 
+  const EXTRA_STAGE_ACCENTS = [
+    ["#ff3366", "#f5b041", "#2b0b1a"],
+    ["#8b5cf6", "#38bdf8", "#171133"],
+    ["#10b981", "#f5b041", "#05261e"],
+    ["#f97316", "#ec4899", "#2e1010"],
+    ["#06b6d4", "#a855f7", "#0a2233"],
+    ["#eab308", "#f43f5e", "#2b1c05"],
+    ["#ec4899", "#14b8a6", "#2b0924"],
+    ["#3b82f6", "#f59e0b", "#0d1b36"],
+  ];
+
   function getArtistVisual(artist) {
-    const [c1, c2, deep] = CATEGORY_PALETTES[artist.category] || ["#ff3366", "#f5b041", "#2b0b1a"];
     const h = hashString(artist.id || artist.name);
-    const spotX = 18 + (h % 66);
-    const spotY = 14 + ((h >>> 7) % 44);
-    const angle = 115 + ((h >>> 13) % 70);
-    const orbX = 88 - (spotX * 0.65);
-    const bars = [0, 1, 2, 3, 4, 5, 6].map((i) => 22 + (((h >>> (i * 4)) & 15) * 4));
-    return { c1, c2, deep, spotX, spotY, angle, orbX, bars };
+    const useAlt = (h & 3) === 0;
+    const base = CATEGORY_PALETTES[artist.category] || ["#ff3366", "#f5b041", "#2b0b1a"];
+    const alt = EXTRA_STAGE_ACCENTS[(h >>> 2) % EXTRA_STAGE_ACCENTS.length];
+    const [c1, c2, deep] = useAlt ? [base[0], alt[1], alt[2]] : base;
+    const spotX = 12 + (h % 76);
+    const spotY = 8 + ((h >>> 7) % 52);
+    const angle = 95 + ((h >>> 13) % 140);
+    const beamX = 15 + ((h >>> 19) % 70);
+    const ringSize = 110 + ((h >>> 23) % 90);
+    const orbX = 90 - spotX * 0.7;
+    const bars = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => 18 + (((h >>> (i * 3)) & 15) * 5));
+    const waveShift = (h >>> 5) % 40;
+    return { c1, c2, deep, spotX, spotY, angle, beamX, ringSize, orbX, bars, waveShift };
   }
 
   function renderArtistBackdrop(artist) {
@@ -108,9 +125,23 @@
       .join("");
     const imgHtml = artist.photo
       ? `<img class="artist-portrait-img" src="${escapeHtml(artist.photo)}" alt="${escapeHtml(artist.name)}" loading="lazy" />`
-      : "";
+      : `
+        <svg class="artist-stage-bg__art" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="beam-${escapeHtml(artist.id)}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${v.c1}" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="${v.c2}" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <polygon points="${v.beamX * 4 - 18},0 ${v.beamX * 4 + 18},0 ${v.spotX * 4 + 120},220 ${v.spotX * 4 - 120},220" fill="url(#beam-${escapeHtml(artist.id)})" />
+          <circle cx="${v.spotX * 4}" cy="${v.spotY * 2.2}" r="${v.ringSize * 0.55}" fill="none" stroke="${v.c2}" stroke-opacity="0.16" stroke-width="1" />
+          <circle cx="${v.spotX * 4}" cy="${v.spotY * 2.2}" r="${v.ringSize * 0.92}" fill="none" stroke="${v.c1}" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 6" />
+          <path d="M0,${150 + (v.waveShift * 0.4)} Q100,${95 - v.waveShift * 0.6} 200,${145 + v.waveShift * 0.3} T400,${125 - v.waveShift * 0.3}" fill="none" stroke="${v.c1}" stroke-opacity="0.22" stroke-width="1.5" />
+          <path d="M0,${172 - (v.waveShift * 0.3)} Q120,${128 + v.waveShift * 0.5} 240,${162 - v.waveShift * 0.4} T400,${152 + v.waveShift * 0.2}" fill="none" stroke="${v.c2}" stroke-opacity="0.18" stroke-width="1.2" />
+        </svg>
+      `;
     return `
-      <div class="artist-stage-bg${artist.photo ? " has-photo" : ""}" style="--c1:${v.c1}; --c2:${v.c2}; --deep:${v.deep}; --sx:${v.spotX}%; --sy:${v.spotY}%; --ox:${v.orbX}%; --ang:${v.angle}deg;">
+      <div class="artist-stage-bg${artist.photo ? " has-photo" : " is-generative"}" style="--c1:${v.c1}; --c2:${v.c2}; --deep:${v.deep}; --sx:${v.spotX}%; --sy:${v.spotY}%; --ox:${v.orbX}%; --ang:${v.angle}deg;">
         <div class="artist-stage-bg__watermark" aria-hidden="true">${initials}</div>
         <div class="artist-stage-bg__bars" aria-hidden="true">${barsHtml}</div>
         ${imgHtml}
