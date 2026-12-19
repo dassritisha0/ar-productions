@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.R. Productions | Book Star Singers, Folk Troupes &amp; Global Acts — Mr. Atul Dass</title>
+  <meta name="description" content="Official event &amp; star artist booking agency led by Mr. Atul Dass (Bilaspur, H.P.). Book Bollywood, Punjabi &amp; Himachali singers, international folk troupes &amp; specialty acts across India." />
+  <meta property="og:title" content="A.R. Productions | Star Artist Booking &amp; Cultural Fair Management" />
+  <meta property="og:description" content="Explore 378+ verified singers, folk troupes, acrobats &amp; international acts managed by Mr. Atul Dass since 2012." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff3366'/%3E%3Cstop offset='1' stop-color='%23f5b041'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='white'%3EAR%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- Subtle Ambient Aura -->
+  <div class="ambient-cursor" id="ambientCursor" aria-hidden="true"></div>
+
+  <!-- Minimal Dark Header with Top-Right Three-Line Menu -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#top" class="brand">
+        <div class="brand__mark">AR</div>
+        <div class="brand__info">
+          <span class="brand__name">A.R. Productions</span>
+          <span class="brand__sub">Mr. Atul Dass • Est. 2012</span>
+        </div>
+      </a>
+
+      <!-- Segmented Mode Pill (Find Artist / Past Fairs) -->
+      <div class="topbar__center">
+        <div class="mode-switch" role="tablist" aria-label="View Mode">
+          <button type="button" class="mode-switch__btn active" data-mode="artists">Find Artist</button>
+          <button type="button" class="mode-switch__btn" data-mode="fairs">Fair Shows (46)</button>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <button type="button" class="btn btn--primary btn--sm" id="topQuoteBtn">Get Quote</button>
+
+        <!-- Three Lines Hamburger Menu (Top-Right Corner) -->
+        <button type="button" class="hamburger-btn" id="openMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Out Three-Line Menu Drawer (Every Option Inside) -->
+  <div class="menu-backdrop" id="menuBackdrop">
+    <aside class="menu-drawer" role="dialog" aria-modal="true" aria-label="Site Navigation">
+      <div>
+        <div class="menu-drawer__header">
+          <div class="brand">
+            <div class="brand__mark">AR</div>
+            <div class="brand__info">
+              <span class="brand__name">A.R. Productions</span>
+              <span class="brand__sub">Bilaspur, Himachal Pradesh</span>
+            </div>
+          </div>
+          <button type="button" class="icon-close-btn" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+        </div>
+
+        <div class="menu-section-label">Explore Website</div>
+        <div class="menu-nav-list">
+          <button type="button" class="menu-nav-item" data-nav="#top">Home Showcase <span>01</span></button>
+          <button type="button" class="menu-nav-item" data-nav="#vibe-curator">Star-Night Lineup Builder <span>02</span></button>
+          <button type="button" class="menu-nav-item" data-nav="#spotlight">Fair-Proven Headliners <span>03</span></button>
+          <button type="button" class="menu-nav-item" data-nav="#directory">All <span data-artist-count>378</span> Artists &amp; Profiles <span>04</span></button>
+          <button type="button" class="menu-nav-item" data-nav="#past-fairs">Fair History (2012–2026) <span>05</span></button>
+          <button type="button" class="menu-nav-item" data-nav="#credentials">GST &amp; Payment Terms <span>06</span></button>
+        </div>
+
+        <div class="menu-section-label">Quick Categories</div>
+        <div class="menu-cat-grid" id="menuCatGrid"></div>
+
+        <div class="menu-section-label">Actions</div>
+        <div class="menu-nav-list">
+          <button type="button" class="menu-nav-item" id="menuOpenQuoteBtn">Request Official Quote <span>Direct</span></button>
+        </div>
+      </div>
+
+      <div class="menu-drawer__footer">
+        <div>
+          <strong style="color:#fff;">Mr. Atul Dass</strong><br />
+          Floor 82-A, Main Market, Bilaspur (H.P.)<br />
+          GST: 02AFAPD7327N1ZN • +91 86790 00777
+        </div>
+        <a href="https://wa.me/918679000777?text=Hello%20Mr.%20Atul%20Dass%20(A.R.%20Productions)%2C%20I%20would%20like%20to%20book%20an%20artist." target="_blank" rel="noopener" class="btn btn--whatsapp" style="width:100%;">WhatsApp Booking Desk</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Hero Section (Synchronized Morphing Carousel + Iris Collage) -->
+  <section class="hero" id="top">
+    <div class="hero__rings" aria-hidden="true">
+      <div class="hero__ring hero__ring--1"></div>
+      <div class="hero__ring hero__ring--2"></div>
+      <div class="hero__ring hero__ring--3"></div>
+      <div class="hero__ring hero__ring--4"></div>
+    </div>
+    <div class="container hero__inner">
+
+      <!-- Clean Dark Search Pill -->
+      <form class="hero-search-pill" id="heroSearchForm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="heroKeyword" type="text" placeholder="Search for an artist, category, or fair ..." />
+        <button type="submit" class="hero-search-pill__go">Explore</button>
+      </form>
+
+      <p class="hero__kicker">India's Trusted National &amp; International Fair Artist Agency • Directed by Mr. Atul Dass</p>
+
+      <h1 class="hero__headline">
+        Book a <span class="hero__highlight-box" id="rotatingWord">Singer</span>
+      </h1>
+      <p class="hero__subheadline">
+        for your <strong class="serif-accent" style="font-size:1.12em;">Iconic Event</strong>
+      </p>
+
+      <!-- Asymmetric Arch & Circle Photo Collage (Synchronized Iris Reveal) -->
+      <div class="collage-wrap" id="heroCollage">
+        <div class="collage-tile tile--arch-left" data-tile="0" data-quick-cat="bollywood-singers" title="Explore Category">
+          <img class="tile-img-base" src="assets/images/collage-arch-singer.jpg" alt="Artist on Stage" />
+          <img class="tile-img-reveal" src="assets/images/collage-arch-singer.jpg" alt="" />
+          <div class="collage-tile__caption">Bollywood Playback Stars</div>
+        </div>
+
+        <div class="collage-tile tile--circle-mid" data-tile="1" data-quick-cat="punjabi-artists" title="Explore Category">
+          <img class="tile-img-base" src="assets/images/cat-singers.jpg" alt="Live Concert Vocalist" />
+          <img class="tile-img-reveal" src="assets/images/cat-singers.jpg" alt="" />
+          <div class="collage-tile__caption">Punjabi &amp; Sufi Stars</div>
+        </div>
+
+        <div class="collage-tile tile--stage-wide" data-tile="2" data-quick-cat="indian-folk-specialty" title="Explore Category">
+          <img class="tile-img-base" src="assets/images/cat-folk.jpg" alt="Stage Production" />
+          <img class="tile-img-reveal" src="assets/images/cat-folk.jpg" alt="" />
+          <div class="collage-tile__caption">Tanura &amp; Folk Spectacles</div>
+        </div>
+
+        <div class="collage-tile tile--arch-center" data-tile="3" data-quick-cat="sony-tv" title="Explore Category">
+          <img class="tile-img-base" src="assets/images/collage-mic-closeup.jpg" alt="Singer with Microphone" />
+          <img class="tile-img-reveal" src="assets/images/collage-mic-closeup.jpg" alt="" />
+          <div class="collage-tile__caption">Sony TV &amp; Reality Stars</div>
+        </div>
+
+        <div class="collage-tile tile--circle-top-right" data-tile="4" data-quick-cat="himachali-singers" title="Explore Category">
+          <img class="tile-img-base" src="assets/images/collage-stadium-back.jpg" alt="Performer Facing Crowd" />
+          <img class="tile-img-reveal" src="assets/images/collage-stadium-back.jpg" alt="" />
+          <div class="collage-tile__caption">Mega Mela Crowds</div>
+        </div>
+
+        <div class="collage-tile tile--square-bottom-right" data-tile="5" data-quick-cat="international-folk" title="Explore Category">
+          <img class="tile-img-base" src="assets/images/cat-acrobats.jpg" alt="Stage Performers" />
+          <img class="tile-img-reveal" src="assets/images/cat-acrobats.jpg" alt="" />
+          <div class="collage-tile__caption">Mallakhamb &amp; Global Acts</div>
+        </div>
+      </div>
+
+      <!-- Interactive Slide Switcher Dots -->
+      <div class="hero-slide-dots" id="heroSlideDots"></div>
+
+      <!-- Two Bespoke Showcase Banners (Matching Reference Flow) -->
+      <div class="promo-stack reveal">
+        <div class="promo-strip">
+          <div class="promo-strip__content">
+            <div class="promo-strip__title" id="promoStripTitle">Star Nights for State &amp; International Fairs</div>
+            <button type="button" class="promo-strip__cta" id="openPromoQuoteBtn">Book Your Artist Now</button>
+          </div>
+        </div>
+
+        <div class="promo-india">
+          <div class="promo-india__art">
+            <img src="assets/images/promo-india.jpg" alt="Available Across India — A.R. Productions" />
+          </div>
+          <div class="promo-india__body">
+            <div class="promo-india__badge">★ Direct Quotation Desk • <span data-artist-count>378</span>+ Artists</div>
+            <h2 class="promo-india__title">
+              Book Your <span class="serif-accent">Star Lineup</span> in minutes
+            </h2>
+            <div class="promo-india__price">Personal Quotations • Tailored to Your Event</div>
+            <div class="promo-india__footer">
+              <a href="#directory" class="btn btn--primary">Explore All <span data-artist-count>378</span> Artists</a>
+              <span style="font-size:0.78rem; color:#94a3b8;">Available Across India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Star-Night Vibe Builder (WOW Transformation Feature) -->
+  <section class="section section--elevated reveal" id="vibe-curator">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Interactive Program Curator</span>
+          <h2 class="section-title">Design Your <span class="serif-accent">Festival Star Night</span></h2>
+          <p class="section-subtitle">Choose an event mood to preview a ready-to-book lineup curated from Mr. Atul Dass's official roster.</p>
+        </div>
+      </div>
+
+      <div class="vibe-tabs" id="vibeTabs">
+        <button type="button" class="vibe-tab active" data-vibe="mega-mela">Mega Mela Star Night</button>
+        <button type="button" class="vibe-tab" data-vibe="pahadi-cultural">Himachali Cultural Evening</button>
+        <button type="button" class="vibe-tab" data-vibe="international-gala">International Folk &amp; Stunt Night</button>
+        <button type="button" class="vibe-tab" data-vibe="youth-concert">Youth &amp; Campus Concert</button>
+        <button type="button" class="vibe-tab" data-vibe="carnival-fair">Family Carnival &amp; Visual Acts</button>
+      </div>
+
+      <div class="vibe-stage-card" id="vibeStageCard"></div>
+    </div>
+  </section>
+
+  <!-- Fair-Proven Headliners Spotlight -->
+  <section class="section reveal" id="spotlight">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Awarded &amp; Staged Since 2012</span>
+          <h2 class="section-title">Fair-Proven <span class="serif-accent">Signature Acts</span></h2>
+          <p class="section-subtitle">Artists personally delivered by A.R. Productions at Kullu Dussehra, Nalwari Fair, Mandi Shivratri, Minjar Mela &amp; Shimla Carnivals.</p>
+        </div>
+        <a href="#past-fairs" class="btn btn--ghost">View All 46 Fair Credits →</a>
+      </div>
+
+      <div class="spotlight-grid" id="spotlightGrid"></div>
+    </div>
+  </section>
+
+  <!-- Uncrowded Artist Directory -->
+  <section class="section section--elevated reveal" id="directory">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Complete Artist Catalog</span>
+          <h2 class="section-title">Explore All <span class="serif-accent"><span data-artist-count>378</span> Artists</span> &amp; Performance Links</h2>
+          <p class="section-subtitle">Filter cleanly by category or fair experience. Open any profile for live YouTube links, past fair venues, and direct quote inquiry.</p>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" id="resetAllFiltersBtn">Reset Filters</button>
+      </div>
+
+      <!-- Minimal Category Ribbon -->
+      <div class="category-pills" id="categoryPills"></div>
+
+      <!-- Sleek Toolbar -->
+      <div class="dir-toolbar">
+        <div class="dir-toolbar__group">
+          <input type="text" id="dirSearchInput" class="dark-input" placeholder="Search artist, style, or mela..." />
+          <button type="button" id="fairProvenToggle" class="toggle-fair-btn">★ Past Fair Performers</button>
+        </div>
+
+        <div class="dir-toolbar__group">
+          <select id="dirSortSelect" class="dark-select" aria-label="Sort artists">
+            <option value="featured">Sort: Fair-Proven First</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsCountText">Showing artists</span>
+        <span id="activeFilterSummary"></span>
+      </div>
+
+      <div class="artist-grid" id="artistGrid"></div>
+      <div class="pagination-bar" id="paginationBar"></div>
+    </div>
+  </section>
+
+  <!-- 2012–2026 Fair History Ledger -->
+  <section class="section reveal" id="past-fairs">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Official Event Track Record</span>
+          <h2 class="section-title">46 Fairs &amp; Carnivals <span class="serif-accent">(2012–2026)</span></h2>
+          <p class="section-subtitle">Documented state, national, and international cultural programs executed across Himachal Pradesh and India.</p>
+        </div>
+      </div>
+
+      <div class="dir-toolbar" style="margin-bottom:20px;">
+        <div class="dir-toolbar__group">
+          <input type="text" id="fairSearchInput" class="dark-input" placeholder="Search fair venue or artist..." />
+          <select id="fairYearSelect" class="dark-select" aria-label="Filter by year">
+            <option value="all">All Years (2012–2026)</option>
+          </select>
+          <select id="fairLevelSelect" class="dark-select" aria-label="Filter by festival level">
+            <option value="all">All Levels</option>
+            <option value="International Fair">International Fair</option>
+            <option value="National Fair">National Fair / Carnival</option>
+            <option value="State Fair">State Fair / Festival</option>
+            <option value="District Fair">District Fair</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fair-table-wrap">
+        <table class="fair-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Artist / Troupe</th>
+              <th>Origin</th>
+              <th>Fair / Festival Venue</th>
+              <th>Level</th>
+              <th>Year</th>
+              <th>Performance</th>
+            </tr>
+          </thead>
+          <tbody id="festivalTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Credentials & Terms -->
+  <section class="section section--elevated reveal" id="credentials">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Official Agency Desk</span>
+          <h2 class="section-title">Direct <span class="serif-accent">Booking &amp; Terms</span></h2>
+        </div>
+      </div>
+
+      <div class="cred-grid">
+        <div class="cred-card">
+          <div class="cred-card__tag">01 • LEADERSHIP</div>
+          <h3 class="cred-card__title">Mr. Atul Dass</h3>
+          <p class="cred-card__text">Founder &amp; Director of A.R. Productions, specializing in lowest-quote government fair tenders and star night execution since 2012.</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card__tag">02 • GST &amp; PAYMENT TERMS</div>
+          <h3 class="cred-card__title">GST: 02AFAPD7327N1ZN</h3>
+          <p class="cred-card__text">Payment in the name of <strong>Atul Dass / A.R. Productions</strong>. 50% advance at program finalization and full &amp; final payment before the show.</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card__tag">03 • HEADQUARTERS</div>
+          <h3 class="cred-card__title">Bilaspur, Himachal Pradesh</h3>
+          <p class="cred-card__text">Floor 82-A, Main Market, Bilaspur (H.P.). Direct booking helpline: <a href="tel:+918679000777" style="color:#fff; font-weight:700;">+91 86790 00777</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Minimal Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="brand" style="margin-bottom:12px;">
+            <div class="brand__mark">AR</div>
+            <div class="brand__info">
+              <span class="brand__name">A.R. Productions</span>
+              <span class="brand__sub">National &amp; International Fair Artists</span>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; max-width:360px;">
+            Trusted event management &amp; star artist agency delivering singers, folk troupes, acrobats &amp; global acts across India.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer__title">Contact</h4>
+          <ul class="footer__list">
+            <li>Floor 82-A, Main Market, Bilaspur (H.P.)</li>
+            <li>GST No: 02AFAPD7327N1ZN</li>
+            <li><a href="tel:+918679000777">+91 86790 00777</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__title">Navigation</h4>
+          <ul class="footer__list">
+            <li><a href="#vibe-curator">Star-Night Builder</a></li>
+            <li><a href="#spotlight">Fair-Proven Stars</a></li>
+            <li><a href="#directory"><span data-artist-count>378</span> Artists Directory</a></li>
+            <li><a href="#past-fairs">2012–2026 Fair History</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 A.R. Productions • Atul Dass</span>
+        <span>50% Advance on Finalization • Full Payment Before Show</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Artist Profile & Performance Links Modal -->
+  <div class="modal-backdrop" id="artistModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalArtistName">
+    <div class="modal">
+      <div class="modal__hero">
+        <button type="button" class="icon-close-btn modal__close" id="closeArtistModal" aria-label="Close profile">&times;</button>
+        <div id="modalHeroContent"></div>
+      </div>
+      <div class="modal__body" id="modalBodyContent"></div>
+    </div>
+  </div>
+
+  <!-- Quotation Modal -->
+  <div class="modal-backdrop" id="quoteModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal__hero">
+        <button type="button" class="icon-close-btn modal__close" id="closeQuoteModal" aria-label="Close quote form">&times;</button>
+        <span class="pill-gold" style="display:inline-block; margin-bottom:10px;">Official Quotation Desk</span>
+        <h2 id="quoteModalTitle" style="font-size:1.45rem; font-weight:700;">Book With Mr. Atul Dass</h2>
+        <p style="font-size:0.84rem; color:#94a3b8; margin-top:4px;">A.R. Productions • GST: 02AFAPD7327N1ZN • +91 86790 00777</p>
+      </div>
+      <div class="modal__body">
+        <form id="quoteForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="qOrganizer">Organizer / Fair Committee *</label>
+              <input id="qOrganizer" type="text" required placeholder="e.g. Festival Committee / Planner" />
+            </div>
+            <div class="form-field">
+              <label for="qPhone">Contact Phone / WhatsApp *</label>
+              <input id="qPhone" type="tel" required placeholder="+91 98XXXXXXXX" />
+            </div>
+            <div class="form-field">
+              <label for="qEventType">Event Type</label>
+              <select id="qEventType">
+                <option value="State / International Fair (Mela)">State / International Fair (Mela)</option>
+                <option value="District Cultural Night">District Cultural Night</option>
+                <option value="Corporate / Gala Event">Corporate / Gala Event</option>
+                <option value="College Fest / Youth Night">College Fest / Youth Night</option>
+                <option value="Wedding / Private Celebration">Wedding / Private Celebration</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="qDate">Event Date &amp; Venue *</label>
+              <input id="qDate" type="text" required placeholder="e.g. Oct 2026 • Kullu / Shimla" />
+            </div>
+            <div class="form-field form-field--full">
+              <label for="qArtists">Artist(s) / Program Requirement *</label>
+              <textarea id="qArtists" rows="3" required placeholder="Artist names or lineup notes..."></textarea>
+            </div>
+            <div class="form-field form-field--full">
+              <label for="qNotes">Stage / Hospitality Notes</label>
+              <textarea id="qNotes" rows="2" placeholder="Number of nights, sound/light needs..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:16px; padding:12px 14px; border-radius:12px; background:rgba(245,176,65,0.1); border:1px solid rgba(245,176,65,0.28); font-size:0.78rem; color:#fde68a;">
+            Payment in the name of <strong>Atul Dass / A.R. Productions</strong>. 50% advance at finalization &amp; full payment before the show.
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+            <button type="submit" class="btn btn--whatsapp" style="flex:1;">Send on WhatsApp</button>
+            <button type="button" class="btn btn--ghost" id="copyQuoteBtn">Copy Quote Text</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
